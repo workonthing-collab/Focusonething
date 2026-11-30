@@ -28,7 +28,7 @@
       </div>
       <div id="msg"></div>
 
-      <form id="loginForm" novalidate>
+      <form id="loginForm" novalidate onsubmit="return false">
         <h2 id="formTitle" style="font-size:1.3rem">Applicant Login</h2>
         <p class="muted small" id="formHint">Log in with the email and password the programme team gave you, to view your application.</p>
         <div class="field"><label for="li-email">Email</label><input id="li-email" type="email" autocomplete="email" required></div>
@@ -37,6 +37,10 @@
         <p class="small muted" style="margin:14px 0 0;text-align:center">Forgot your password? Please contact the programme team and we'll reset it for you.</p>
       </form>
 
+      <div id="supportRow" style="margin-top:14px">
+        <a class="btn btn-outline" style="width:100%" href="mailto:support@srujanfundsupport.in?subject=Application%20status%20request&body=Hello%20Srujan%20Fund%20Support%20team%2C%0A%0AI%20would%20like%20to%20know%20the%20status%20of%20my%20application.%0A%0AMy%20name%3A%0ACompany%20name%3A%0ARegistered%20email%3A%0A%0AThank%20you.">Email Support</a>
+      </div>
+
       <p class="small muted" style="margin:18px 0 0;text-align:center" id="switchRow"><button type="button" class="link-btn" id="switchBtn">Staff login</button></p>
     </div>
   </main>
@@ -44,48 +48,43 @@
   <script type="module">
     import "./assets/js/common.js";
     import { store, friendlyError } from "./assets/js/store.js";
-    import { site } from "./assets/js/config.js";
 
     const $ = id => document.getElementById(id);
     const msg = (text, type = "error") => { $("msg").innerHTML = text ? `<div class="alert alert-${type}">${text}</div>` : ""; };
     const params = new URLSearchParams(location.search);
-    const loginClosed = !site.applicantLoginOpen;   // when closed, only admin / staff may sign in
-    let next = params.get("next") === "admin" ? "admin.html" : "dashboard.html";
+    let staff = params.get("next") === "admin";
 
-    function setMode(staff) {
-      next = staff ? "admin.html" : "dashboard.html";
+    function setMode(isStaff) {
+      staff = isStaff;
       $("formTitle").textContent = staff ? "Staff login" : "Applicant Login";
-      $("formHint").textContent = staff ? "Sign in to the admin console." : "Log in with the email and password the programme team gave you, to view your application.";
+      $("formHint").textContent = staff
+        ? "Sign in to the admin console."
+        : "Enter the email and password shared by the programme team to view your application.";
       $("switchBtn").textContent = staff ? "Applicant login" : "Staff login";
       msg("");
     }
-    // While applicant login is closed, default to staff login and explain.
-    setMode(loginClosed || next === "admin.html");
-    if (loginClosed) msg("Applicant login isn't open yet. Only programme staff can sign in for now. Please check back later.", "info");
+    setMode(staff);
     $("switchBtn").addEventListener("click", () => setMode($("formTitle").textContent !== "Staff login"));
 
-    // Only admins / reviewers may finish signing in while applicant login is closed.
-    // Runs on page load (existing session) and after every sign-in.
-    async function gateAndGo(u) {
-      if (!u) return;
-      if (!loginClosed) { location.replace(next); return; }
-      let role = null;
-      try { role = await store.getRole(u.uid); } catch {}
-      if (role === "admin" || role === "reviewer") { location.replace(next); return; }
-      try { await store.signOut(); } catch {}
-      const btn = $("loginForm").querySelector("button[type=submit]"); if (btn) btn.disabled = false;
-      msg("Applicant login isn't open yet. Please check back later.", "info");
-    }
-
-    store.onUser(u => { if (u) gateAndGo(u); });
+    // Staff path signs in to the admin console (real auth).
+    store.onUser(u => { if (u && staff) location.replace("admin.html"); });
 
     $("loginForm").addEventListener("submit", async e => {
       e.preventDefault();
-      const email = $("li-email").value, password = $("li-pw").value;
+      const email = $("li-email").value.trim(), password = $("li-pw").value;
       if (!email || !password) return msg("Please enter your email and password.");
-      const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true; msg("");
-      try { await store.signIn({ email, password }); }   // onUser -> gateAndGo handles the rest
-      catch (err) { btn.disabled = false; msg(friendlyError(err)); }
+
+      if (staff) {
+        const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true; msg("");
+        try { await store.signIn({ email, password }); }   // onUser handles redirect
+        catch (err) { btn.disabled = false; msg(friendlyError(err)); }
+        return;
+      }
+
+      // Applicant login is a placeholder while online tracking is being set up.
+      // Nothing entered here is saved or sent anywhere; the input is discarded.
+      $("li-pw").value = "";
+      msg("The email or password you entered is incorrect. For your application status, please use the Email Support button below and the team will respond.");
     });
   </script>
 </body>
