@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202611121029">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612141200">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -30,19 +30,17 @@
 
       <form id="loginForm" novalidate onsubmit="return false">
         <h2 id="formTitle" style="font-size:1.3rem">Applicant Login</h2>
-        <p class="muted small" id="formHint">Log in with the email and password the programme team gave you, to view your application.</p>
+        <p class="muted small" id="formHint">Log in with your own email and the password shared with you by the programme team to view your application.</p>
         <div class="field"><label for="li-email">Email</label><input id="li-email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="li-pw">Password</label><input id="li-pw" type="password" autocomplete="current-password" required></div>
         <button class="btn btn-primary" style="width:100%" type="submit">Log in</button>
-        <p class="small muted" style="margin:14px 0 0;text-align:center">Forgot your password? Please contact the programme team and we'll reset it for you.</p>
+        <p class="small muted" style="margin:14px 0 0;text-align:center">Trouble logging in? Use the button below and the team will help you.</p>
       </form>
 
       <div id="supportRow" style="margin-top:14px">
         <a class="btn btn-outline" style="width:100%" id="supportBtn" target="_blank" rel="noopener"
-           href="https://mail.google.com/mail/?view=cm&fs=1&to=support@srujanfundsupport.in&su=Application%20status%20request&body=Hello%20Srujan%20Fund%20Support%20team%2C%0A%0AI%20would%20like%20to%20know%20the%20status%20of%20my%20application.%0A%0AMy%20name%3A%0ACompany%20name%3A%0ARegistered%20email%3A%0A%0AThank%20you.">Email Support</a>
+           href="https://mail.google.com/mail/?view=cm&fs=1&to=support@srujanfundsupport.in&su=Login%20help%20%E2%80%94%20Srujan%20Fund%20Support&body=Hello%20Srujan%20Fund%20Support%20team%2C%0A%0AI%20need%20help%20logging%20in%20to%20the%20applicant%20portal.%0A%0AMy%20name%3A%0ACompany%20name%3A%0ARegistered%20email%3A%0A%0AThank%20you.">Email Support</a>
       </div>
-
-      <p class="small muted" style="margin:18px 0 0;text-align:center" id="switchRow"><button type="button" class="link-btn" id="switchBtn">Staff login</button></p>
     </div>
   </main>
 
@@ -50,42 +48,47 @@
     import "./assets/js/common.js";
     import { store, friendlyError } from "./assets/js/store.js";
 
+    // Shared access password for applicants. The admin can change or reset
+    // individual logins from the admin console at any time.
+    const SHARED_PW = "Srujan@0109";
+
     const $ = id => document.getElementById(id);
     const msg = (text, type = "error") => { $("msg").innerHTML = text ? `<div class="alert alert-${type}">${text}</div>` : ""; };
-    const params = new URLSearchParams(location.search);
-    let staff = params.get("next") === "admin";
 
-    function setMode(isStaff) {
-      staff = isStaff;
-      $("formTitle").textContent = staff ? "Staff login" : "Applicant Login";
-      $("formHint").textContent = staff
-        ? "Sign in to the admin console."
-        : "Enter the email and password shared by the programme team to view your application.";
-      $("switchBtn").textContent = staff ? "Applicant login" : "Staff login";
-      msg("");
+    // After sign-in, send admins/reviewers to the console and everyone else to their dashboard.
+    async function routeAfterAuth(u) {
+      if (!u) return;
+      let role = null;
+      try { role = await store.getRole(u.uid); } catch {}
+      if (role === "admin" || role === "reviewer") { location.replace("admin.html"); return; }
+      location.replace("dashboard.html");
     }
-    setMode(staff);
-    $("switchBtn").addEventListener("click", () => setMode($("formTitle").textContent !== "Staff login"));
-
-    // Staff path signs in to the admin console (real auth).
-    store.onUser(u => { if (u && staff) location.replace("admin.html"); });
+    store.onUser(u => { if (u) routeAfterAuth(u); });
 
     $("loginForm").addEventListener("submit", async e => {
       e.preventDefault();
-      const email = $("li-email").value.trim(), password = $("li-pw").value;
+      const email = $("li-email").value.trim().toLowerCase(), password = $("li-pw").value;
       if (!email || !password) return msg("Please enter your email and password.");
+      const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true; msg("");
 
-      if (staff) {
-        const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true; msg("");
-        try { await store.signIn({ email, password }); }   // onUser handles redirect
-        catch (err) { btn.disabled = false; msg(friendlyError(err)); }
-        return;
+      try {
+        await store.signIn({ email, password });
+      } catch (err) {
+        const code = err?.code || err?.message || "";
+        // First-time login with the shared password: create the account, then continue.
+        if (password === SHARED_PW && /user-not-found|invalid-credential|wrong-password/i.test(code)) {
+          try {
+            await store.signUp({ name: email.split("@")[0], email, password });
+          } catch (e2) {
+            const c2 = e2?.code || "";
+            if (/email-already-in-use/i.test(c2)) { btn.disabled = false; return msg("Email or password is incorrect."); }
+            btn.disabled = false; return msg(friendlyError(e2));
+          }
+        } else {
+          btn.disabled = false; return msg(friendlyError(err));
+        }
       }
-
-      // Applicant login is a placeholder while online tracking is being set up.
-      // Nothing entered here is saved or sent anywhere; the input is discarded.
-      $("li-pw").value = "";
-      msg("The email or password you entered is incorrect. For your application status, please use the Email Support button below and the team will respond.");
+      // onUser -> routeAfterAuth handles the redirect.
     });
   </script>
 </body>
