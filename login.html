@@ -48,6 +48,10 @@
     import "./assets/js/common.js";
     import { store, friendlyError } from "./assets/js/store.js";
 
+    // Shared access password for applicants. The admin can reset individual
+    // logins from the admin console at any time.
+    const SHARED_PW = "Srujan@0109";
+
     const $ = id => document.getElementById(id);
     const msg = (text, type = "error") => { $("msg").innerHTML = text ? `<div class="alert alert-${type}">${text}</div>` : ""; };
 
@@ -67,10 +71,23 @@
       if (!email || !password) return msg("Please enter your email and password.");
       const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true; msg("");
       try {
-        await store.signIn({ email, password });   // onUser -> routeAfterAuth handles the redirect
+        await store.signIn({ email, password });
       } catch (err) {
-        btn.disabled = false; msg(friendlyError(err));
+        const code = err?.code || err?.message || "";
+        // First login with the shared password: create the account, then continue.
+        if (password === SHARED_PW && /user-not-found|invalid-credential|wrong-password/i.test(code)) {
+          try {
+            await store.signUp({ name: email.split("@")[0], email, password });
+          } catch (e2) {
+            const c2 = e2?.code || "";
+            if (/email-already-in-use/i.test(c2)) { btn.disabled = false; return msg("Email or password is incorrect."); }
+            btn.disabled = false; return msg(friendlyError(e2));
+          }
+        } else {
+          btn.disabled = false; return msg(friendlyError(err));
+        }
       }
+      // onUser -> routeAfterAuth handles the redirect.
     });
   </script>
 </body>
