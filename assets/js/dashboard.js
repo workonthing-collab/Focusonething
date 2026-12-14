@@ -67,7 +67,7 @@ async function load(selectId) {
   try { apps = await store.getMyApplications(user.email); }
   catch (e) {
     try { if (!store.demo && await store.getRole(user.uid)) { location.replace("admin.html"); return; } } catch {}
-    root.innerHTML = `<div class="alert alert-error">Couldn't load your application. ${esc(friendlyError(e))}</div>`; return;
+    root.innerHTML = `<div class="alert alert-error">We couldn't load your application right now. If this is not resolved within 24 hours, please contact us at <a href="mailto:support@srujanfundsupport.in">support@srujanfundsupport.in</a>.</div>`; return;
   }
   apps.forEach(a => { a.data ||= {}; a.docs ||= {}; a.timeline ||= []; a.messages ||= []; });
   apps.sort((a, b) => (b.submittedAt || b.updatedAt || "").localeCompare(a.submittedAt || a.updatedAt || ""));
