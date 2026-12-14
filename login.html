@@ -34,7 +34,8 @@
         <div class="field"><label for="li-email">Email</label><input id="li-email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="li-pw">Password</label><input id="li-pw" type="password" autocomplete="current-password" required></div>
         <button class="btn btn-primary" style="width:100%" type="submit">Log in</button>
-        <p class="small muted" style="margin:14px 0 0;text-align:center">Trouble logging in? Use the button below and the team will help you.</p>
+        <p class="small muted" style="margin:14px 0 0;text-align:center"><button type="button" class="link-btn" id="forgotLink">Forgot password?</button></p>
+        <p class="small muted" style="margin:6px 0 0;text-align:center">Still stuck? Use the button below and the team will help you.</p>
       </form>
 
       <div id="supportRow" style="margin-top:14px">
@@ -47,6 +48,7 @@
   <script type="module">
     import "./assets/js/common.js";
     import { store, friendlyError } from "./assets/js/store.js";
+    import { firebaseConfig } from "./assets/js/config.js";
 
     // Shared access password for applicants. The admin can reset individual
     // logins from the admin console at any time.
@@ -88,6 +90,21 @@
         }
       }
       // onUser -> routeAfterAuth handles the redirect.
+    });
+
+    // Forgot password: send a Firebase reset link to the email in the field.
+    document.getElementById("forgotLink").addEventListener("click", async () => {
+      const email = $("li-email").value.trim().toLowerCase();
+      if (!email) return msg("Enter your email in the box above first, then click Forgot password.", "info");
+      msg("Sending a reset link…", "info");
+      try {
+        const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${firebaseConfig.apiKey}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ requestType: "PASSWORD_RESET", email })
+        });
+        if (r.ok) { msg("Password reset link sent to " + email + ". Open the email (check spam too), click the link, and set your password.", "success"); }
+        else { const j = await r.json(); msg(friendlyError({ code: (j.error && j.error.message) || "" })); }
+      } catch (e) { msg("Could not send the reset link right now. Please try again in a moment."); }
     });
   </script>
 </body>
