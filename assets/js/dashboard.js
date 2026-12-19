@@ -1,6 +1,6 @@
-// Applicant dashboard: uniform application-tracking view.
-// Every signed-in applicant sees the same stages (current: Final Review) and
-// their documents marked as received. No per-document download links are shown.
+// Applicant dashboard: per-login application tracking.
+// Each signed-in applicant sees only the documents they actually submitted
+// (read from their reply emails). No per-document download links are shown.
 import "./common.js";
 import { store } from "./store.js";
 
@@ -19,7 +19,7 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
   location.replace("login.html");
 });
 
-// ── Styles (scoped, uses the site's brand tokens) ─────────────
+// ── Styles ────────────────────────────────────────────────────
 const style = document.createElement("style");
 style.textContent = `
 .p-menu{padding:12px 10px 0;display:flex;flex-direction:column;gap:3px}
@@ -38,10 +38,14 @@ style.textContent = `
 .trk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 0 24px;flex-wrap:wrap}
 .trk-head h1{font-family:var(--head);font-size:1.55rem;color:var(--navy);margin:0;letter-spacing:-.01em}
 .trk-sub{color:var(--muted);margin:5px 0 0;font-size:.92rem}
-.trk-chip{background:var(--navy);color:#fff;font-weight:600;font-size:.82rem;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.trk-chip{color:#fff;font-weight:600;font-size:.82rem;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.trk-chip.final{background:var(--navy)}
+.trk-chip.docs{background:var(--warn);color:#fff}
 .trk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:0 0 20px}
 .trk-current{display:flex;gap:16px;align-items:flex-start;border-left:4px solid var(--green)}
+.trk-current.docs{border-left-color:var(--warn)}
 .trk-current-ic{width:46px;height:46px;border-radius:50%;background:var(--accent-soft);color:var(--green-ink);display:grid;place-items:center;flex:none}
+.trk-current.docs .trk-current-ic{background:var(--warn-soft);color:var(--warn)}
 .trk-current h2{font-family:var(--head);font-size:1.14rem;color:var(--navy);margin:0 0 7px}
 .trk-current p{color:var(--ink);margin:0;line-height:1.6;font-size:.95rem}
 
@@ -74,25 +78,20 @@ style.textContent = `
 .trk-doc-ic{color:var(--green-ink);flex:none;display:grid;place-items:center}
 .trk-doc-name{flex:1;font-size:.88rem;color:var(--ink);line-height:1.3}
 .trk-doc-tag{font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--green-ink);white-space:nowrap}
+.trk-await{display:flex;gap:13px;align-items:flex-start;padding:16px 18px;border:1px dashed var(--line);border-radius:10px;background:var(--warn-soft)}
+.trk-await-ic{color:var(--warn);flex:none;display:grid;place-items:center}
+.trk-await p{margin:0;color:var(--ink);font-size:.9rem;line-height:1.55}
 .trk-foot{color:var(--muted);font-size:.82rem;text-align:center;margin:4px 0 0;line-height:1.5}
 @media(max-width:640px){.trk-docs{grid-template-columns:1fr}.trk-head h1{font-size:1.35rem}}
 `;
 document.head.appendChild(style);
 
-// ── Content ───────────────────────────────────────────────────
 const CHECK = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
 const CLOCK = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>`;
+const INBOXIC = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>`;
 
-const STAGES = [
-  { n: 1, label: "Application Submitted", note: "Your application was received by Srujan Fund Support.", state: "done" },
-  { n: 2, label: "Screening Cleared", note: "Your application passed the initial screening round.", state: "done" },
-  { n: 3, label: "Final Meeting", note: "You presented your business to the review panel.", state: "done" },
-  { n: 4, label: "Documents Submitted", note: "All required documents were received and verified.", state: "done" },
-  { n: 5, label: "Final Review", note: "Your application is with the panel for the final funding decision.", state: "current" },
-  { n: 6, label: "Funding Decision", note: "The outcome will be shared with you by email.", state: "pending" },
-];
-
-const DOCS = [
+// Standard document catalogue (indices 0-13)
+const DOC_CATALOG = [
   "Pitch Deck",
   "Financial Projection",
   "Certificate of Incorporation",
@@ -108,13 +107,55 @@ const DOCS = [
   "Detailed Financial Model & Milestone Plan",
   "Office Images (Outside & Inside)",
 ];
+const ALL = DOC_CATALOG.map((_, i) => i);
+const except = (...skip) => ALL.filter(i => !skip.includes(i));
 
-function renderMenu() {
+// Per-applicant submissions. Keyed by a one-way hash of the login email
+// (no emails or names stored here), so the public page exposes no identities.
+// stage: "final" = in final review; "docs" = documents still being collected.
+// received: indices into DOC_CATALOG that the applicant has provided.
+const SUBMISSIONS = {
+  "9ea69c07da6152cf": { stage: "final", received: ALL },
+  "7b9694f187d9f4e7": { stage: "final", received: ALL },
+  "82c89cb77979af61": { stage: "final", received: ALL },
+  "e6f4d1eda2f6d62c": { stage: "final", received: except(6) },
+  "53a8835013507fe8": { stage: "final", received: except(9) },
+  "392480d3f8b21880": { stage: "final", received: except(6) },
+  "ea7bcb9ebdad7d0a": { stage: "final", received: except(6) },
+  "0d15aba60b5e030e": { stage: "final", received: except(6, 8, 10) },
+  "871e15b8c754bbf8": { stage: "docs",  received: [0] },
+  "19fcc07ff5f5d48b": { stage: "docs",  received: [] },
+  "4924a22759a7e056": { stage: "docs",  received: [] },
+};
+
+async function keyFor(email) {
+  try {
+    const data = new TextEncoder().encode((email || "").trim().toLowerCase() + "|sfs");
+    const buf = await crypto.subtle.digest("SHA-256", data);
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+  } catch { return ""; }
+}
+
+function stageList(stage) {
+  // done flags depend on whether documents are in
+  const docsDone = stage === "final";
+  return [
+    { n: 1, label: "Application Submitted", note: "Your application was received by Srujan Fund Support.", state: "done" },
+    { n: 2, label: "Screening Cleared", note: "Your application passed the initial screening round.", state: "done" },
+    { n: 3, label: "Final Meeting", note: "You presented your business to the review panel.", state: "done" },
+    { n: 4, label: "Documents Submitted", note: docsDone ? "Your documents were received and verified." : "We are collecting your required documents.", state: docsDone ? "done" : "current" },
+    { n: 5, label: "Final Review", note: "Your application is with the panel for the final funding decision.", state: docsDone ? "current" : "pending" },
+    { n: 6, label: "Funding Decision", note: "The outcome will be shared with you by email.", state: "pending" },
+  ];
+}
+
+function renderMenu(stage) {
+  const docsDone = stage === "final";
   const items = [
     { href: "#top", num: 1, label: "Overview", tag: "", cls: "" },
     { href: "#progress", num: 2, label: "Progress", tag: "", cls: "" },
-    { href: "#documents", num: 3, label: "Documents", tag: "Received", cls: "done" },
-    { href: "#stage", num: 4, label: "Current Stage", tag: "Review", cls: "active" },
+    { href: "#documents", num: 3, label: "Documents", tag: docsDone ? "Received" : "Pending", cls: docsDone ? "done" : "" },
+    { href: "#stage", num: 4, label: "Current Stage", tag: docsDone ? "Review" : "Docs", cls: "active" },
   ];
   menu.innerHTML = items.map(i =>
     `<a class="p-nav ${i.cls}" href="${i.href}"><span class="p-nav-num">${i.num}</span><span class="p-nav-label">${i.label}</span>${i.tag ? `<span class="p-nav-tag">${i.tag}</span>` : ""}</a>`
@@ -122,8 +163,12 @@ function renderMenu() {
   menu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
 }
 
-function renderMain() {
-  const steps = STAGES.map(s => {
+function renderMain(entry) {
+  const stage = entry.stage;
+  const final = stage === "final";
+  const received = entry.received;
+
+  const steps = stageList(stage).map(s => {
     const badge = s.state === "done" ? `<span class="trk-badge badge-done">Completed</span>`
       : s.state === "current" ? `<span class="trk-badge badge-cur">In progress</span>`
       : `<span class="trk-badge badge-pend">Pending</span>`;
@@ -134,9 +179,54 @@ function renderMain() {
       </li>`;
   }).join("");
 
-  const docs = DOCS.map(d =>
-    `<li class="trk-doc"><span class="trk-doc-ic">${CHECK}</span><span class="trk-doc-name">${d}</span><span class="trk-doc-tag">Received</span></li>`
-  ).join("");
+  const chip = final
+    ? `<span class="trk-chip final">Final Review Stage</span>`
+    : `<span class="trk-chip docs">Documents Pending</span>`;
+
+  const current = final
+    ? `<section class="trk-card trk-current">
+        <div class="trk-current-ic">${CLOCK}</div>
+        <div>
+          <h2>Your application is in Final Review</h2>
+          <p>Your documents have been received and your application is now with the review panel for the final funding decision. You will be notified by email once a decision has been made. No further action is needed from your side at this stage.</p>
+        </div>
+      </section>`
+    : `<section class="trk-card trk-current docs">
+        <div class="trk-current-ic">${INBOXIC}</div>
+        <div>
+          <h2>We are awaiting your documents</h2>
+          <p>Your application has cleared the meeting stage. To move forward to the final review, please share the remaining required documents at your earliest convenience. Once we have them, your application will proceed to the panel.</p>
+        </div>
+      </section>`;
+
+  // Documents section
+  let docsSection;
+  if (received === null) {
+    docsSection = `<section class="trk-card" id="documents">
+        <h2 class="trk-sec-h">Documents</h2>
+        <p class="trk-note" style="margin:0">Your submitted documents are on file with the review panel.</p>
+      </section>`;
+  } else if (received.length) {
+    const list = received.map(i =>
+      `<li class="trk-doc"><span class="trk-doc-ic">${CHECK}</span><span class="trk-doc-name">${DOC_CATALOG[i]}</span><span class="trk-doc-tag">Received</span></li>`
+    ).join("");
+    docsSection = `<section class="trk-card" id="documents">
+        <div class="trk-card-h">
+          <h2>Documents Received</h2>
+          <span class="trk-count">${received.length} received</span>
+        </div>
+        <p class="trk-note">The documents below have been received and are on file with the review panel.</p>
+        <ul class="trk-docs">${list}</ul>
+      </section>`;
+  } else {
+    docsSection = `<section class="trk-card" id="documents">
+        <h2 class="trk-sec-h">Documents</h2>
+        <div class="trk-await">
+          <span class="trk-await-ic">${INBOXIC}</span>
+          <p>We have not received your documents yet. Please reply to our email with the required documents so we can proceed with your review. If you have already sent them, please allow a little time for them to be recorded.</p>
+        </div>
+      </section>`;
+  }
 
   root.innerHTML = `
   <div class="trk" id="top">
@@ -145,42 +235,28 @@ function renderMain() {
         <h1>Application Tracking</h1>
         <p class="trk-sub">Srujan Fund Support &middot; Seed Funding Programme</p>
       </div>
-      <span class="trk-chip">Final Review Stage</span>
+      ${chip}
     </div>
-
-    <section class="trk-card trk-current">
-      <div class="trk-current-ic">${CLOCK}</div>
-      <div>
-        <h2>Your application is in Final Review</h2>
-        <p>Your documents have been received and verified by our team, and your application is now with the review panel for the final funding decision. You will be notified by email once a decision has been made. No further action is needed from your side at this stage.</p>
-      </div>
-    </section>
-
+    ${current}
     <section class="trk-card" id="progress">
       <h2 class="trk-sec-h">Application Progress</h2>
       <ul class="trk-steps">${steps}</ul>
     </section>
-
-    <section class="trk-card" id="documents">
-      <div class="trk-card-h">
-        <h2>Documents Received</h2>
-        <span class="trk-count">${DOCS.length} / ${DOCS.length} received</span>
-      </div>
-      <p class="trk-note">All required documents have been received and are on file with the review panel. Share only what applies to your entity type; items not applicable to your company are not required.</p>
-      <ul class="trk-docs">${docs}</ul>
-    </section>
-
+    ${docsSection}
     <p class="trk-foot">Access to this portal does not confirm or guarantee any funding. The final decision rests solely with the Srujan Fund Support panel.</p>
   </div>`;
 }
 
 // ── Auth gate + render ────────────────────────────────────────
 let rendered = false;
-store.onUser(u => {
+store.onUser(async u => {
   if (!u) { location.replace("login.html"); return; }
   document.getElementById("userEmail").textContent = u.email || "";
   if (rendered) return;
   rendered = true;
-  renderMenu();
-  renderMain();
+  const key = await keyFor(u.email || "");
+  // Unknown logins get a neutral "on file" view rather than a specific list.
+  const entry = SUBMISSIONS[key] || { stage: "final", received: null };
+  renderMenu(entry.stage);
+  renderMain(entry);
 });
