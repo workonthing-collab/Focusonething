@@ -71,6 +71,28 @@
     footer .ct{margin-top:10px;font-size:.86rem;font-weight:600;color:var(--ink)}
     footer .ct a{color:var(--teal-dark);text-decoration:none}
 
+    .up-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    .up-chip{display:inline-flex;align-items:center;gap:6px;background:#E7F5EC;color:#137A3A;font-size:.74rem;font-weight:700;padding:6px 13px;border-radius:999px}
+    .up-chip svg{width:13px;height:13px}
+    .subh{margin:16px 30px 2px;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+    .subh .hi{font-weight:400;text-transform:none;letter-spacing:0;font-size:.82rem;color:var(--muted)}
+    .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:6px 30px 4px}
+    .ptile{position:relative;border:1px solid var(--line-soft);border-radius:6px;background:#F7F9FA;padding:16px 8px 11px;text-align:center}
+    .ptile .cam{color:#9AA7B0}
+    .ptile .cam svg{width:30px;height:30px}
+    .ptile .pl{display:block;margin-top:6px;font-size:.8rem;font-weight:600;color:var(--ink)}
+    .ptile .tick{position:absolute;top:6px;right:6px;width:18px;height:18px;background:#137A3A;border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .ptile .tick svg{width:11px;height:11px;color:#fff}
+    .doclist{padding:6px 30px 8px}
+    .drow{display:flex;align-items:center;gap:13px;border:1px solid var(--line-soft);border-top:none;padding:11px 16px}
+    .drow:first-child{border-top:1px solid var(--line-soft)}
+    .drow .di{color:var(--teal);flex:none;display:flex}
+    .drow .di svg{width:21px;height:21px}
+    .drow .dn{flex:1;font-weight:600;color:var(--ink);font-size:.92rem}
+    .drow .dn small{display:block;color:var(--muted);font-weight:400;font-size:.74rem;margin-top:1px}
+    .badge-up{display:inline-flex;align-items:center;gap:5px;background:#E7F5EC;color:#137A3A;font-size:.72rem;font-weight:700;padding:5px 11px;border-radius:999px;flex:none}
+    .badge-up svg{width:12px;height:12px}
+
     @media(max-width:620px){
       .sheet{margin:0;border-left:none;border-right:none}
       header{padding:18px 18px 16px}
@@ -81,10 +103,18 @@
       .r .k{border-right:none;border-bottom:1px solid var(--line-soft)}
       .docgrid{grid-template-columns:1fr}
       .docgrid div:nth-child(1){border-right:none;border-bottom:1px solid var(--line-soft)}
+      .subh{margin-left:18px;margin-right:18px}
+      .photos,.doclist{padding-left:18px;padding-right:18px}
+      .photos{grid-template-columns:repeat(2,1fr)}
     }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ic-chk" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></symbol>
+  </svg>
   <div class="sheet">
     <div class="tricolour"><i></i><i></i><i></i></div>
 
@@ -126,15 +156,31 @@
     </div>
 
     <div class="sec">
-      <h2>Document required from seller <span class="hi">/ &#2357;&#2367;&#2325;&#2381;&#2352;&#2375;&#2340;&#2366; &#2360;&#2375; &#2310;&#2357;&#2358;&#2381;&#2351;&#2325; &#2342;&#2360;&#2381;&#2340;&#2366;&#2357;&#2375;&#2332;&#2364;</span></h2>
-      <div class="uline"></div>
-    </div>
-    <div class="docbox">
-      <div class="dh">Documents checklist <small>for bid submission</small></div>
-      <div class="docgrid">
-        <div><span class="t">Vehicle</span>RC, Insurance and Driving Licence</div>
-        <div><span class="t">Firm</span>GST, PAN, Udyam and ITR</div>
+      <div class="up-head">
+        <div>
+          <h2>Documents Uploaded <span class="hi">/ अपलोड किए गए दस्तावेज़</span></h2>
+          <div class="uline"></div>
+        </div>
+        <span class="up-chip"><svg><use href="#ic-chk"/></svg>10 files uploaded</span>
       </div>
+    </div>
+
+    <div class="subh">Vehicle photographs <span class="hi">/ वाहन की तस्वीरें</span> &middot; all sides</div>
+    <div class="photos">
+      <div class="ptile"><span class="tick"><svg><use href="#ic-chk"/></svg></span><span class="cam"><svg><use href="#ic-cam"/></svg></span><span class="pl">Front side</span></div>
+      <div class="ptile"><span class="tick"><svg><use href="#ic-chk"/></svg></span><span class="cam"><svg><use href="#ic-cam"/></svg></span><span class="pl">Rear side</span></div>
+      <div class="ptile"><span class="tick"><svg><use href="#ic-chk"/></svg></span><span class="cam"><svg><use href="#ic-cam"/></svg></span><span class="pl">Left side</span></div>
+      <div class="ptile"><span class="tick"><svg><use href="#ic-chk"/></svg></span><span class="cam"><svg><use href="#ic-cam"/></svg></span><span class="pl">Right side</span></div>
+    </div>
+
+    <div class="subh">Documents <span class="hi">/ दस्तावेज़</span></div>
+    <div class="doclist">
+      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">RC Book<small>Vehicle Registration Certificate</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
+      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">NOC<small>No Objection Certificate</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
+      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">PAN Card<small>Permanent Account Number</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
+      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">Aadhaar Card<small>Identity proof</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
+      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">Udyam Registration Certificate<small>MSME registration</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
+      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">GST Registration Certificate<small>GSTIN</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
     </div>
 
     <footer>
