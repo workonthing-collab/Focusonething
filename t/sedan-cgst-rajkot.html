@@ -93,6 +93,15 @@
     .badge-up{display:inline-flex;align-items:center;gap:5px;background:#E7F5EC;color:#137A3A;font-size:.72rem;font-weight:700;padding:5px 11px;border-radius:999px;flex:none}
     .badge-up svg{width:12px;height:12px}
 
+    .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:6px 30px 6px}
+    .rcgal{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 30px 8px;max-width:640px}
+    .gcard{position:relative;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:#F7F9FA}
+    .gcard img{display:block;width:100%;height:155px;object-fit:cover}
+    .gcard.doc img{height:300px;object-fit:contain;background:#E7ECEF;padding:6px}
+    .gcard .cap{padding:9px 12px;font-size:.82rem;font-weight:600;color:var(--ink);border-top:1px solid var(--line-soft)}
+    .gcard .tick{position:absolute;top:8px;right:8px;width:22px;height:22px;background:#137A3A;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+    .gcard .tick svg{width:13px;height:13px;color:#fff}
+
     @media(max-width:620px){
       .sheet{margin:0;border-left:none;border-right:none}
       header{padding:18px 18px 16px}
@@ -106,6 +115,10 @@
       .subh{margin-left:18px;margin-right:18px}
       .photos,.doclist{padding-left:18px;padding-right:18px}
       .photos{grid-template-columns:repeat(2,1fr)}
+      .gal,.rcgal{padding-left:18px;padding-right:18px}
+      .gal{grid-template-columns:repeat(2,1fr)}
+      .rcgal{grid-template-columns:1fr}
+      .gcard.doc img{height:360px}
     }
   </style>
 </head>
@@ -161,26 +174,23 @@
           <h2>Documents Uploaded <span class="hi">/ अपलोड किए गए दस्तावेज़</span></h2>
           <div class="uline"></div>
         </div>
-        <span class="up-chip"><svg><use href="#ic-chk"/></svg>10 files uploaded</span>
+        <span class="up-chip"><svg><use href="#ic-chk"/></svg>7 files uploaded</span>
       </div>
     </div>
 
     <div class="subh">Vehicle photographs <span class="hi">/ वाहन की तस्वीरें</span> &middot; all sides</div>
-    <div class="photos">
-      <div class="ptile"><span class="tick"><svg><use href="#ic-chk"/></svg></span><span class="cam"><svg><use href="#ic-cam"/></svg></span><span class="pl">Front side</span></div>
-      <div class="ptile"><span class="tick"><svg><use href="#ic-chk"/></svg></span><span class="cam"><svg><use href="#ic-cam"/></svg></span><span class="pl">Rear side</span></div>
-      <div class="ptile"><span class="tick"><svg><use href="#ic-chk"/></svg></span><span class="cam"><svg><use href="#ic-cam"/></svg></span><span class="pl">Left side</span></div>
-      <div class="ptile"><span class="tick"><svg><use href="#ic-chk"/></svg></span><span class="cam"><svg><use href="#ic-cam"/></svg></span><span class="pl">Right side</span></div>
+    <div class="gal">
+      <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-front.jpg" alt="Vehicle front"><div class="cap">Front</div></div>
+      <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-rear.jpg" alt="Vehicle rear"><div class="cap">Rear</div></div>
+      <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-left.jpg" alt="Vehicle left side"><div class="cap">Left side</div></div>
+      <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-side.jpg" alt="Vehicle side profile"><div class="cap">Side profile</div></div>
+      <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-front-angle.jpg" alt="Vehicle front angle"><div class="cap">Front angle</div></div>
     </div>
 
-    <div class="subh">Documents <span class="hi">/ दस्तावेज़</span></div>
-    <div class="doclist">
-      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">RC Book<small>Vehicle Registration Certificate</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
-      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">NOC<small>No Objection Certificate</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
-      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">PAN Card<small>Permanent Account Number</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
-      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">Aadhaar Card<small>Identity proof</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
-      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">Udyam Registration Certificate<small>MSME registration</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
-      <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">GST Registration Certificate<small>GSTIN</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
+    <div class="subh">Registration Certificate (RC) <span class="hi">/ पंजीकरण प्रमाणपत्र</span></div>
+    <div class="rcgal">
+      <div class="gcard doc"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/rc-front.jpg" alt="RC front"><div class="cap">Front</div></div>
+      <div class="gcard doc"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/rc-back.jpg" alt="RC back"><div class="cap">Back</div></div>
     </div>
 
     <footer>
