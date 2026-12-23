@@ -108,6 +108,12 @@
     .badge-up{display:inline-flex;align-items:center;gap:5px;background:#E7F5EC;color:var(--green);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;flex:none}
     .badge-up svg{width:12px;height:12px}
 
+    .infogrid{padding:4px 28px 8px;max-width:640px}
+    .irow{display:grid;grid-template-columns:160px 1fr;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line-soft)}
+    .irow:first-child{border-top:1px solid var(--line-soft)}
+    .irow .il{color:var(--muted);font-size:.86rem}
+    .irow .iv{color:var(--ink);font-weight:600;font-size:.92rem;word-break:break-word}
+
     .dnote{padding:16px 28px 22px;border-top:1px solid var(--line-soft);font-size:.8rem;color:var(--muted);line-height:1.6}
 
     /* portal footer */
@@ -138,6 +144,8 @@
       .rcgal{grid-template-columns:1fr}
       .gcard.doc img{height:240px}
       .doclist{padding-left:18px;padding-right:18px}
+      .infogrid{padding-left:18px;padding-right:18px}
+      .irow{grid-template-columns:1fr;gap:2px}
       .keybar{grid-template-columns:1fr 1fr}
     }
   </style>
@@ -232,12 +240,22 @@
         </div>
 
         <div class="sec">
+          <h2>Applicant details <span class="hi">/ आवेदक विवरण</span></h2>
+          <div class="uline"></div>
+        </div>
+        <div class="infogrid">
+          <div class="irow"><span class="il">Applicant Name</span><span class="iv">Chauhan Mehul Jivanbhai</span></div>
+          <div class="irow"><span class="il">Email</span><span class="iv">nikulgosai4370@gmail.com</span></div>
+          <div class="irow"><span class="il">Mobile</span><span class="iv">+91 94264 75884</span></div>
+        </div>
+
+        <div class="sec">
           <div class="up-head">
             <div>
               <h2>Documents Uploaded <span class="hi">/ अपलोड किए गए दस्तावेज़</span></h2>
               <div class="uline"></div>
             </div>
-            <span class="statustag"><svg><use href="#ic-chk"/></svg>12 files uploaded</span>
+            <span class="statustag"><svg><use href="#ic-chk"/></svg>13 files uploaded</span>
           </div>
         </div>
 
@@ -263,6 +281,7 @@
           <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">Aadhaar Card<small>Identity proof</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
           <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">Udyam Registration<small>MSME registration</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
           <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">GST Certificate<small>GSTIN</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
+          <div class="drow"><span class="di"><svg><use href="#ic-doc"/></svg></span><span class="dn">Bank Details<small>Cancelled cheque / passbook</small></span><span class="badge-up"><svg><use href="#ic-chk"/></svg>Uploaded</span></div>
         </div>
 
         <div class="dnote">Tender overview compiled from the public listing as of 16 December 2026, for reference. Details may change. The award decision rests solely with the buyer.</div>
