@@ -37,8 +37,8 @@
     header h1 .hi{font-weight:500;color:#DDEFEE;font-size:1.15rem}
     header .src{margin-top:6px;font-size:.78rem;color:#C3E3E2}
 
-    .keybar{display:flex;flex-wrap:wrap;gap:1px;background:var(--line-soft);border-bottom:1px solid var(--line)}
-    .keybar .cell{flex:1;min-width:200px;background:var(--teal-tint);padding:12px 18px}
+    .keybar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border-bottom:1px solid var(--line)}
+    .keybar .cell{background:var(--teal-tint);padding:13px 18px}
     .keybar .lab{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark)}
     .keybar .val{font-size:1.15rem;font-weight:700;color:var(--ink);margin-top:2px}
 
@@ -104,6 +104,7 @@
 
     @media(max-width:620px){
       .sheet{margin:0;border-left:none;border-right:none}
+      .keybar{grid-template-columns:1fr 1fr}
       header{padding:18px 18px 16px}
       header h1{font-size:1.3rem}
       .sec,.tbl,.docbox,.keybar .cell,footer{padding-left:18px;padding-right:18px}
@@ -141,31 +142,9 @@
       <div class="cell"><div class="lab">Estimated Bid Value</div><div class="val">&#8377;4.80 Lakh</div></div>
       <div class="cell"><div class="lab">Bid End Date / Time</div><div class="val">23-12-2026, 02:00 PM</div></div>
       <div class="cell"><div class="lab">Bid Opening</div><div class="val">24-12-2026</div></div>
-    </div>
-
-    <div class="sec">
-      <h2>Bid Details <span class="hi">/ &#2348;&#2367;&#2337; &#2357;&#2367;&#2357;&#2352;&#2339;</span></h2>
-      <div class="uline"></div>
-    </div>
-    <div class="tbl">
-      <div class="r hl"><div class="k"><b>Bid End Date / Time</b><small class="hi">&#2348;&#2367;&#2337; &#2360;&#2350;&#2366;&#2346;&#2381;&#2340;&#2367; &#2340;&#2367;&#2341;&#2367; / &#2360;&#2350;&#2351;</small></div><div class="v">23-12-2026, 02:00 PM</div></div>
-      <div class="r"><div class="k"><b>Bid Opening Date / Time</b><small class="hi">&#2348;&#2367;&#2337; &#2326;&#2369;&#2354;&#2344;&#2375; &#2325;&#2368; &#2340;&#2367;&#2341;&#2367; / &#2360;&#2350;&#2351;</small></div><div class="v">24-12-2026</div></div>
-      <div class="r"><div class="k"><b>Ministry / State Name</b><small class="hi">&#2350;&#2306;&#2340;&#2381;&#2352;&#2366;&#2354;&#2351; / &#2352;&#2366;&#2332;&#2381;&#2351; &#2325;&#2366; &#2344;&#2366;&#2350;</small></div><div class="v">Ministry of Finance</div></div>
-      <div class="r"><div class="k"><b>Department Name</b><small class="hi">&#2357;&#2367;&#2349;&#2366;&#2327; &#2325;&#2366; &#2344;&#2366;&#2350;</small></div><div class="v">Department of Revenue</div></div>
-      <div class="r"><div class="k"><b>Organisation Name</b><small class="hi">&#2360;&#2306;&#2327;&#2336;&#2344; &#2325;&#2366; &#2344;&#2366;&#2350;</small></div><div class="v">Central Board of Indirect Taxes &amp; Customs (CBIC)</div></div>
-      <div class="r"><div class="k"><b>Office Name</b><small class="hi">&#2325;&#2366;&#2352;&#2381;&#2351;&#2366;&#2354;&#2351; &#2325;&#2366; &#2344;&#2366;&#2350;</small></div><div class="v">Central GST Rajkot Commissionerate<span class="note">Central GST Bhawan, Race Course Ring Road, Rajkot</span></div></div>
-      <div class="r"><div class="k"><b>Item Category</b><small class="hi">&#2350;&#2342; &#2358;&#2381;&#2352;&#2375;&#2339;&#2368;</small></div><div class="v">Hiring of Sedan (AC) with Licensed Driver</div></div>
-      <div class="r"><div class="k"><b>Total Quantity</b><small class="hi">&#2325;&#2369;&#2354; &#2350;&#2366;&#2340;&#2381;&#2352;&#2366;</small></div><div class="v">1</div></div>
-      <div class="r"><div class="k"><b>Contract Period</b><small class="hi">&#2309;&#2344;&#2369;&#2348;&#2306;&#2343; &#2309;&#2357;&#2343;&#2367;</small></div><div class="v">12 Months (one year)</div></div>
-      <div class="r"><div class="k"><b>Usage Limit</b><small class="hi">&#2313;&#2346;&#2351;&#2379;&#2327; &#2360;&#2368;&#2350;&#2366;</small></div><div class="v">Up to 2,000 km and 320 hours per month, 24x7</div></div>
-      <div class="r"><div class="k"><b>Service Area</b><small class="hi">&#2360;&#2375;&#2357;&#2366; &#2325;&#2381;&#2359;&#2375;&#2340;&#2381;&#2352;</small></div><div class="v">Local, Rajkot City</div></div>
-      <div class="r"><div class="k"><b>Fuel</b><small class="hi">&#2312;&#2306;&#2343;&#2344;</small></div><div class="v">Any fuel (Petrol / Diesel / CNG)</div></div>
-      <div class="r"><div class="k"><b>Minimum Average Annual Turnover</b><small class="hi">&#2344;&#2381;&#2351;&#2370;&#2344;&#2340;&#2350; &#2324;&#2360;&#2340; &#2357;&#2366;&#2352;&#2381;&#2359;&#2367;&#2325; &#2325;&#2366;&#2352;&#2379;&#2348;&#2366;&#2352;</small></div><div class="v">&#8377;19 Lakh</div></div>
-      <div class="r"><div class="k"><b>MSE Exemption for Turnover</b><small class="hi">&#2319;&#2350;&#2319;&#2360;&#2312; &#2331;&#2370;&#2335;</small></div><div class="v"><span class="yes">Yes</span></div></div>
-      <div class="r"><div class="k"><b>Type of Bid</b><small class="hi">&#2348;&#2367;&#2337; &#2325;&#2366; &#2346;&#2381;&#2352;&#2325;&#2366;&#2352;</small></div><div class="v">Two Packet Bid</div></div>
-      <div class="r"><div class="k"><b>Evaluation Method</b><small class="hi">&#2350;&#2370;&#2354;&#2381;&#2351;&#2366;&#2306;&#2325;&#2344; &#2346;&#2342;&#2381;&#2343;&#2340;&#2367;</small></div><div class="v">Lowest price (L1), total value wise</div></div>
-      <div class="r"><div class="k"><b>EMD</b><small class="hi">&#2348;&#2351;&#2366;&#2344;&#2366; &#2352;&#2366;&#2358;&#2367;</small></div><div class="v">No EMD required</div></div>
-      <div class="r hl"><div class="k"><b>Estimated Bid Value</b><small class="hi">&#2309;&#2344;&#2369;&#2350;&#2366;&#2344;&#2367;&#2340; &#2348;&#2367;&#2337; &#2350;&#2370;&#2354;&#2381;&#2351;</small></div><div class="v">&#8377;4.80 Lakh</div></div>
+      <div class="cell"><div class="lab">Contract Period</div><div class="val">12 Months</div></div>
+      <div class="cell"><div class="lab">Total Quantity</div><div class="val">1 Sedan (AC)</div></div>
+      <div class="cell"><div class="lab">Service Area</div><div class="val">Rajkot City &middot; 24x7</div></div>
     </div>
 
     <div class="sec">
