@@ -76,6 +76,10 @@
     .statustag{display:inline-flex;align-items:center;gap:7px;background:#E7F5EC;color:var(--green);font-size:.78rem;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}
     .statustag svg{width:13px;height:13px}
 
+    .subbanner{display:flex;align-items:center;gap:10px;background:#E7F5EC;color:#137A3A;padding:13px 28px;font-weight:700;font-size:.95rem;border-bottom:1px solid #CDE9D6}
+    .subbanner svg{width:18px;height:18px;flex:none}
+    .subbanner .d{font-weight:400;color:#2F6B45;font-size:.85rem}
+
     .keybar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border-bottom:1px solid var(--line)}
     .keybar .cell{background:var(--teal-tint);padding:14px 20px}
     .keybar .lab{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark)}
@@ -137,6 +141,7 @@
       .srch .ctr{flex-wrap:wrap}
       .srch .box{order:3;flex-basis:100%;max-width:none}
       .dhead{padding:18px 18px 16px}
+      .subbanner{padding-left:18px;padding-right:18px}
       .dhead h1{font-size:1.25rem}
       .sec,.dnote{padding-left:18px;padding-right:18px}
       .subh,.gal,.rcgal{padding-left:18px;padding-right:18px}
@@ -222,19 +227,20 @@
   <main id="main">
     <div class="ctr">
       <div class="doccard">
+        <div class="subbanner"><svg><use href="#ic-chk"/></svg>Bid submitted successfully <span class="d">&middot; 23 December 2026</span></div>
         <div class="dhead">
           <div>
             <h1>Bid Document <span class="hi">बोली दस्तावेज़</span></h1>
             <div class="src">Sedan on Hire &middot; Central GST, Rajkot &nbsp;|&nbsp; Compiled from the public tender listing as of 16 Dec 2026</div>
           </div>
-          <span class="statustag"><svg><use href="#ic-chk"/></svg>Documents verified</span>
+          <span class="statustag"><svg><use href="#ic-chk"/></svg>Bid Submitted</span>
         </div>
 
         <div class="keybar">
           <div class="cell"><div class="lab">Estimated Bid Value</div><div class="val">&#8377;4.80 Lakh</div></div>
           <div class="cell"><div class="lab">Bid End Date / Time</div><div class="val">23-12-2026, 02:00 PM</div></div>
           <div class="cell"><div class="lab">Bid Opening</div><div class="val">24-12-2026</div></div>
-          <div class="cell"><div class="lab">Contract Period</div><div class="val">12 Months</div></div>
+          <div class="cell"><div class="lab">Contract Period</div><div class="val">3 Months</div></div>
           <div class="cell"><div class="lab">Total Quantity</div><div class="val">1 Sedan (AC)</div></div>
           <div class="cell"><div class="lab">Service Area</div><div class="val">Rajkot City &middot; 24x7</div></div>
         </div>
