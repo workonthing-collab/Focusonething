@@ -7,13 +7,14 @@
   <title>NPCCP · Bid Document · Sedan on Hire, Rajkot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root{
+      --navy:#0C2135; --navy2:#12314C; --navy3:#0A1B2C;
       --teal:#0E7C7B; --teal-dark:#0A5A59; --teal-tint:#EAF4F4;
+      --gold:#C9A227;
       --ink:#1C2733; --muted:#5B6672; --line:#D7DEE2; --line-soft:#E8EDEF;
-      --bg:#F1F3F4; --card:#FFFFFF; --saffron:#FF9933; --green:#138808;
-      --amber-tint:#FFF6E8;
+      --bg:#EDF0F2; --card:#FFFFFF; --green:#137A3A; --amber-tint:#FFF6E8;
     }
     *{box-sizing:border-box}
     html{-webkit-text-size-adjust:100%}
@@ -21,166 +22,243 @@
       font-family:"Noto Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
       font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
     .hi{font-family:"Noto Sans Devanagari","Noto Sans",sans-serif}
+    a{color:inherit;text-decoration:none}
+    .ctr{max-width:1120px;margin:0 auto;padding:0 22px}
 
-    .tricolour{height:4px;display:flex}
-    .tricolour i{flex:1}
-    .tricolour i:nth-child(1){background:var(--saffron)}
-    .tricolour i:nth-child(2){background:#fff}
-    .tricolour i:nth-child(3){background:var(--green)}
+    /* top utility bar */
+    .topbar{background:var(--navy3);color:#C3CEDA;font-size:.76rem}
+    .topbar .ctr{display:flex;align-items:center;justify-content:space-between;height:34px;gap:14px}
+    .topbar .grp{display:flex;align-items:center;gap:14px}
+    .topbar .az{display:flex;align-items:center;gap:7px}
+    .topbar .az button{background:none;border:0;color:#C3CEDA;cursor:pointer;padding:0;font-family:inherit}
+    .topbar .az .s{font-size:.72rem}.topbar .az .m{font-size:.84rem}.topbar .az .l{font-size:.96rem}
+    .topbar a:hover{color:#fff}
+    .dot{width:9px;height:9px;border-radius:50%;background:#2C4660;display:inline-block}
 
-    .sheet{max-width:860px;margin:22px auto;background:var(--card);
-      border:1px solid var(--line);box-shadow:0 1px 3px rgba(16,40,55,.06)}
+    /* portal header */
+    .phead{background:var(--navy);color:#fff}
+    .phead .ctr{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:14px;padding-bottom:14px}
+    .brand{display:flex;align-items:center;gap:13px}
+    .brand .emblem{flex:none;width:48px;height:48px}
+    .brand .bn{font-size:1.5rem;font-weight:800;letter-spacing:.04em;line-height:1}
+    .brand .bs{display:block;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#9FB4C7;margin-top:4px}
+    nav.pnav{display:flex;align-items:center;gap:22px;font-size:.88rem;font-weight:600}
+    nav.pnav a{color:#DCE5EE;padding:6px 0;border-bottom:2px solid transparent}
+    nav.pnav a:hover{color:#fff;border-bottom-color:var(--gold)}
+    nav.pnav .login{background:var(--teal);color:#fff;padding:7px 16px;border-radius:5px;border-bottom:0}
+    nav.pnav .login:hover{background:#0b6a69}
 
-    header{background:#0C2135;color:#fff;padding:20px 30px 20px}
-    header .brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-    header .brand .logo{width:40px;height:40px;border-radius:9px;background:var(--teal);display:flex;align-items:center;justify-content:center;flex:none}
-    header .brand .logo svg{width:22px;height:22px;color:#fff}
-    header .brand .bn{font-size:1.2rem;font-weight:800;letter-spacing:.07em;line-height:1}
-    header .brand .bs{display:block;font-size:.66rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#9FB4C7;margin-top:3px}
-    header h1{margin:4px 0 2px;font-size:1.6rem;font-weight:700;line-height:1.15}
-    header h1 .hi{font-weight:500;color:#C7D6E3;font-size:1.15rem}
-    header .src{margin-top:6px;font-size:.78rem;color:#9FB4C7}
+    /* browse / search strip */
+    .srch{background:var(--navy2)}
+    .srch .ctr{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+    .srch .browse{display:flex;align-items:center;gap:9px;color:#fff;font-weight:700;letter-spacing:.06em;font-size:.86rem;white-space:nowrap}
+    .srch .browse svg{width:17px;height:17px}
+    .srch .box{flex:1;display:flex;background:#fff;border-radius:6px;overflow:hidden;max-width:820px}
+    .srch .cat{display:flex;align-items:center;gap:8px;padding:11px 15px;border-right:1px solid var(--line);color:var(--muted);font-size:.88rem;white-space:nowrap}
+    .srch .cat svg{width:13px;height:13px}
+    .srch .box input{flex:1;border:0;padding:11px 14px;font-family:inherit;font-size:.92rem;outline:none;color:var(--ink);min-width:60px}
+    .srch .go{background:var(--gold);border:0;padding:0 16px;display:flex;align-items:center;cursor:pointer}
+    .srch .go svg{width:18px;height:18px;color:var(--navy)}
+
+    /* breadcrumb */
+    .crumb{background:#fff;border-bottom:1px solid var(--line)}
+    .crumb .ctr{padding-top:10px;padding-bottom:10px;font-size:.82rem;color:var(--muted)}
+    .crumb b{color:var(--ink);font-weight:600}
+    .crumb .sep{margin:0 8px;color:#B6C0C8}
+
+    /* main doc card */
+    main{padding:24px 0 40px}
+    .doccard{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(16,40,55,.06)}
+    .dhead{padding:20px 28px 18px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+    .dhead h1{margin:0;font-size:1.5rem;font-weight:700;line-height:1.15;color:var(--ink)}
+    .dhead h1 .hi{font-weight:500;color:var(--muted);font-size:1.1rem}
+    .dhead .src{margin-top:6px;font-size:.82rem;color:var(--muted)}
+    .statustag{display:inline-flex;align-items:center;gap:7px;background:#E7F5EC;color:var(--green);font-size:.78rem;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}
+    .statustag svg{width:13px;height:13px}
 
     .keybar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border-bottom:1px solid var(--line)}
-    .keybar .cell{background:var(--teal-tint);padding:13px 18px}
+    .keybar .cell{background:var(--teal-tint);padding:14px 20px}
     .keybar .lab{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark)}
-    .keybar .val{font-size:1.15rem;font-weight:700;color:var(--ink);margin-top:2px}
+    .keybar .val{font-size:1.15rem;font-weight:700;color:var(--ink);margin-top:3px}
 
-    .sec{padding:20px 30px 4px}
+    .sec{padding:20px 28px 4px}
     .sec h2{margin:0 0 2px;font-size:.95rem;font-weight:700;color:var(--teal-dark)}
     .sec h2 .hi{font-weight:400;color:var(--muted);font-size:.82rem}
-    .sec .uline{height:2px;width:46px;background:var(--teal);margin:6px 0 2px}
-
-    .tbl{padding:8px 30px 8px}
-    .r{display:grid;grid-template-columns:270px 1fr;border:1px solid var(--line-soft);border-top:none}
-    .r:first-child{border-top:1px solid var(--line-soft)}
-    .r .k{background:#F7F9FA;padding:11px 16px;border-right:1px solid var(--line-soft)}
-    .r .k b{font-weight:600;color:var(--ink);font-size:.86rem}
-    .r .k small{display:block;margin-top:1px;color:var(--muted);font-size:.74rem}
-    .r .v{padding:11px 18px;font-weight:500;color:var(--ink)}
-    .r.hl .v{background:var(--amber-tint);font-weight:700}
-    .r .v .note{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:1px}
-    .yes{color:var(--green);font-weight:700}
-
-    .docbox{margin:6px 30px 4px;border:1px solid var(--line-soft)}
-    .docbox .dh{background:#F7F9FA;padding:10px 16px;border-bottom:1px solid var(--line-soft);font-weight:600;font-size:.86rem;color:var(--ink)}
-    .docbox .dh small{color:var(--muted);font-weight:400;font-size:.74rem;margin-left:6px}
-    .docgrid{display:grid;grid-template-columns:1fr 1fr;gap:0}
-    .docgrid div{padding:10px 16px;font-size:.9rem}
-    .docgrid div:nth-child(1){border-right:1px solid var(--line-soft)}
-    .docgrid .t{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
-
-    footer{padding:18px 30px 24px;border-top:1px solid var(--line);margin-top:14px}
-    footer .dis{font-size:.8rem;color:var(--muted);line-height:1.6}
-    footer .ct{margin-top:10px;font-size:.86rem;font-weight:600;color:var(--ink)}
-    footer .ct a{color:var(--teal-dark);text-decoration:none}
-
+    .uline{height:2px;width:46px;background:var(--teal);margin:6px 0 2px}
     .up-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-    .up-chip{display:inline-flex;align-items:center;gap:6px;background:#E7F5EC;color:#137A3A;font-size:.74rem;font-weight:700;padding:6px 13px;border-radius:999px}
-    .up-chip svg{width:13px;height:13px}
-    .subh{margin:16px 30px 2px;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-    .subh .hi{font-weight:400;text-transform:none;letter-spacing:0;font-size:.82rem;color:var(--muted)}
-    .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:6px 30px 4px}
-    .ptile{position:relative;border:1px solid var(--line-soft);border-radius:6px;background:#F7F9FA;padding:16px 8px 11px;text-align:center}
-    .ptile .cam{color:#9AA7B0}
-    .ptile .cam svg{width:30px;height:30px}
-    .ptile .pl{display:block;margin-top:6px;font-size:.8rem;font-weight:600;color:var(--ink)}
-    .ptile .tick{position:absolute;top:6px;right:6px;width:18px;height:18px;background:#137A3A;border-radius:50%;display:flex;align-items:center;justify-content:center}
-    .ptile .tick svg{width:11px;height:11px;color:#fff}
-    .doclist{padding:6px 30px 8px}
-    .drow{display:flex;align-items:center;gap:13px;border:1px solid var(--line-soft);border-top:none;padding:11px 16px}
-    .drow:first-child{border-top:1px solid var(--line-soft)}
-    .drow .di{color:var(--teal);flex:none;display:flex}
-    .drow .di svg{width:21px;height:21px}
-    .drow .dn{flex:1;font-weight:600;color:var(--ink);font-size:.92rem}
-    .drow .dn small{display:block;color:var(--muted);font-weight:400;font-size:.74rem;margin-top:1px}
-    .badge-up{display:inline-flex;align-items:center;gap:5px;background:#E7F5EC;color:#137A3A;font-size:.72rem;font-weight:700;padding:5px 11px;border-radius:999px;flex:none}
-    .badge-up svg{width:12px;height:12px}
 
-    .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:6px 30px 6px}
-    .rcgal{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 30px 8px;max-width:640px}
+    .subh{margin:16px 28px 2px;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+    .subh .hi{font-weight:400;text-transform:none;letter-spacing:0;font-size:.82rem;color:var(--muted)}
+    .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:6px 28px 6px}
+    .rcgal{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 28px 10px;max-width:660px}
     .gcard{position:relative;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:#F7F9FA}
     .gcard img{display:block;width:100%;height:155px;object-fit:cover}
     .gcard.doc img{height:300px;object-fit:contain;background:#E7ECEF;padding:6px}
     .gcard .cap{padding:9px 12px;font-size:.82rem;font-weight:600;color:var(--ink);border-top:1px solid var(--line-soft)}
-    .gcard .tick{position:absolute;top:8px;right:8px;width:22px;height:22px;background:#137A3A;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+    .gcard .tick{position:absolute;top:8px;right:8px;width:22px;height:22px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
     .gcard .tick svg{width:13px;height:13px;color:#fff}
 
-    @media(max-width:620px){
-      .sheet{margin:0;border-left:none;border-right:none}
+    .dnote{padding:16px 28px 22px;border-top:1px solid var(--line-soft);font-size:.8rem;color:var(--muted);line-height:1.6}
+
+    /* portal footer */
+    .pfoot{background:var(--navy);color:#AFBECD;margin-top:8px}
+    .pfoot .ctr{padding-top:26px;padding-bottom:24px}
+    .pfcols{display:flex;flex-wrap:wrap;gap:34px;margin-bottom:18px}
+    .pfcols .col b{color:#fff;font-size:1rem;letter-spacing:.04em}
+    .pfcols .col span{display:block;font-size:.74rem;color:#7F94A8;margin-top:3px}
+    .pfcols .col a{display:block;font-size:.86rem;color:#C3CEDA;padding:3px 0}
+    .pfcols .col a:hover{color:#fff}
+    .pfnote{font-size:.76rem;color:#7F94A8;line-height:1.6;border-top:1px solid #1C3550;padding-top:14px}
+    .pfcopy{margin-top:12px;font-size:.78rem;color:#9FB4C7}
+
+    @media(max-width:860px){
+      nav.pnav{display:none}
       .keybar{grid-template-columns:1fr 1fr}
-      header{padding:18px 18px 16px}
-      header h1{font-size:1.3rem}
-      .sec,.tbl,.docbox,.keybar .cell,footer{padding-left:18px;padding-right:18px}
-      .docbox{margin-left:18px;margin-right:18px}
-      .r{grid-template-columns:1fr}
-      .r .k{border-right:none;border-bottom:1px solid var(--line-soft)}
-      .docgrid{grid-template-columns:1fr}
-      .docgrid div:nth-child(1){border-right:none;border-bottom:1px solid var(--line-soft)}
-      .subh{margin-left:18px;margin-right:18px}
-      .photos,.doclist{padding-left:18px;padding-right:18px}
-      .photos{grid-template-columns:repeat(2,1fr)}
-      .gal,.rcgal{padding-left:18px;padding-right:18px}
+    }
+    @media(max-width:620px){
+      .ctr{padding:0 16px}
+      .topbar .grp.left .lbl{display:none}
+      .srch .ctr{flex-wrap:wrap}
+      .srch .box{order:3;flex-basis:100%;max-width:none}
+      .dhead{padding:18px 18px 16px}
+      .dhead h1{font-size:1.25rem}
+      .sec,.dnote{padding-left:18px;padding-right:18px}
+      .subh,.gal,.rcgal{padding-left:18px;padding-right:18px}
       .gal{grid-template-columns:repeat(2,1fr)}
       .rcgal{grid-template-columns:1fr}
       .gcard.doc img{height:360px}
+      .keybar{grid-template-columns:1fr 1fr}
     }
   </style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="ic-chk" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="ic-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
-    <symbol id="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></symbol>
+    <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></symbol>
   </svg>
-  <div class="sheet">
-    <header>
-      <div class="brand">
-        <span class="logo"><svg><use href="#ic-chk"/></svg></span>
-        <span><span class="bn">NPCCP</span><span class="bs">Tender Support</span></span>
+
+  <!-- top utility bar -->
+  <div class="topbar">
+    <div class="ctr">
+      <div class="grp left">
+        <span class="az"><span class="lbl">Font Size</span><button class="s">A-</button><button class="m">A</button><button class="l">A+</button></span>
+        <a href="#main">Skip to Main Content</a>
       </div>
-      <h1>Bid Document <span class="hi">&#2348;&#2379;&#2354;&#2368; &#2342;&#2360;&#2381;&#2340;&#2366;&#2357;&#2375;&#2332;&#2364;</span></h1>
-      <div class="src">Sedan on Hire &middot; Central GST, Rajkot &nbsp;|&nbsp; Compiled from the public tender listing as of 16 Dec 2026</div>
-    </header>
-
-    <div class="keybar">
-      <div class="cell"><div class="lab">Estimated Bid Value</div><div class="val">&#8377;4.80 Lakh</div></div>
-      <div class="cell"><div class="lab">Bid End Date / Time</div><div class="val">23-12-2026, 02:00 PM</div></div>
-      <div class="cell"><div class="lab">Bid Opening</div><div class="val">24-12-2026</div></div>
-      <div class="cell"><div class="lab">Contract Period</div><div class="val">12 Months</div></div>
-      <div class="cell"><div class="lab">Total Quantity</div><div class="val">1 Sedan (AC)</div></div>
-      <div class="cell"><div class="lab">Service Area</div><div class="val">Rajkot City &middot; 24x7</div></div>
-    </div>
-
-    <div class="sec">
-      <div class="up-head">
-        <div>
-          <h2>Documents Uploaded <span class="hi">/ अपलोड किए गए दस्तावेज़</span></h2>
-          <div class="uline"></div>
-        </div>
-        <span class="up-chip"><svg><use href="#ic-chk"/></svg>7 files uploaded</span>
+      <div class="grp">
+        <a href="#">Need Help?</a>
+        <a href="#">Login</a>
       </div>
     </div>
-
-    <div class="subh">Vehicle photographs <span class="hi">/ वाहन की तस्वीरें</span> &middot; all sides</div>
-    <div class="gal">
-      <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-front.jpg" alt="Vehicle front"><div class="cap">Front</div></div>
-      <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-rear.jpg" alt="Vehicle rear"><div class="cap">Rear</div></div>
-      <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-left.jpg" alt="Vehicle left side"><div class="cap">Left side</div></div>
-      <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-side.jpg" alt="Vehicle side profile"><div class="cap">Side profile</div></div>
-      <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-front-angle.jpg" alt="Vehicle front angle"><div class="cap">Front angle</div></div>
-    </div>
-
-    <div class="subh">Registration Certificate (RC) <span class="hi">/ पंजीकरण प्रमाणपत्र</span></div>
-    <div class="rcgal">
-      <div class="gcard doc"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/rc-front.jpg" alt="RC front"><div class="cap">Front</div></div>
-      <div class="gcard doc"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/rc-back.jpg" alt="RC back"><div class="cap">Back</div></div>
-    </div>
-
-    <footer>
-      <div class="dis">Tender overview compiled from the public listing as of 16 December 2026, for reference. Details may change. The award decision rests solely with the buyer.</div>
-      <div class="ct">+91 90996 29227</div>
-    </footer>
   </div>
+
+  <!-- portal header -->
+  <header class="phead">
+    <div class="ctr">
+      <div class="brand">
+        <span class="emblem">
+          <svg viewBox="0 0 48 48" width="48" height="48">
+            <circle cx="24" cy="24" r="23" fill="#0C2135"/>
+            <circle cx="24" cy="24" r="22" fill="none" stroke="#C9A227" stroke-width="1.5"/>
+            <circle cx="24" cy="24" r="17" fill="none" stroke="#C9A227" stroke-width="1" opacity=".45"/>
+            <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.5 14.5h7l5 5V33a1.5 1.5 0 0 1-1.5 1.5H18.5A1.5 1.5 0 0 1 17 33V16a1.5 1.5 0 0 1 1.5-1.5z"/>
+              <polyline points="25.5 14.5 25.5 19.5 30.5 19.5"/>
+            </g>
+            <polyline points="20.5 27 23 29.5 27.5 24.5" fill="none" stroke="#4CC38A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span><span class="bn">NPCCP</span><span class="bs">e-Procurement Portal</span></span>
+      </div>
+      <nav class="pnav">
+        <a href="#">Home</a>
+        <a href="#">Forward Auction</a>
+        <a href="#">Bids</a>
+        <a href="#">Tenders</a>
+        <a href="#">Register</a>
+        <a href="#" class="login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- browse / search -->
+  <div class="srch">
+    <div class="ctr">
+      <span class="browse"><svg><use href="#ic-menu"/></svg> BROWSE</span>
+      <div class="box">
+        <span class="cat">All Categories <svg><use href="#ic-chev"/></svg></span>
+        <input type="text" placeholder="Search bids, tenders and categories" aria-label="Search">
+        <button class="go" type="button" aria-label="Search"><svg><use href="#ic-search"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- breadcrumb -->
+  <div class="crumb">
+    <div class="ctr"><a href="#">Home</a><span class="sep">&rsaquo;</span><a href="#">Bids</a><span class="sep">&rsaquo;</span><b>Bid Document</b></div>
+  </div>
+
+  <main id="main">
+    <div class="ctr">
+      <div class="doccard">
+        <div class="dhead">
+          <div>
+            <h1>Bid Document <span class="hi">बोली दस्तावेज़</span></h1>
+            <div class="src">Sedan on Hire &middot; Central GST, Rajkot &nbsp;|&nbsp; Compiled from the public tender listing as of 16 Dec 2026</div>
+          </div>
+          <span class="statustag"><svg><use href="#ic-chk"/></svg>Documents verified</span>
+        </div>
+
+        <div class="keybar">
+          <div class="cell"><div class="lab">Estimated Bid Value</div><div class="val">&#8377;4.80 Lakh</div></div>
+          <div class="cell"><div class="lab">Bid End Date / Time</div><div class="val">23-12-2026, 02:00 PM</div></div>
+          <div class="cell"><div class="lab">Bid Opening</div><div class="val">24-12-2026</div></div>
+          <div class="cell"><div class="lab">Contract Period</div><div class="val">12 Months</div></div>
+          <div class="cell"><div class="lab">Total Quantity</div><div class="val">1 Sedan (AC)</div></div>
+          <div class="cell"><div class="lab">Service Area</div><div class="val">Rajkot City &middot; 24x7</div></div>
+        </div>
+
+        <div class="sec">
+          <div class="up-head">
+            <div>
+              <h2>Documents Uploaded <span class="hi">/ अपलोड किए गए दस्तावेज़</span></h2>
+              <div class="uline"></div>
+            </div>
+            <span class="statustag"><svg><use href="#ic-chk"/></svg>7 files uploaded</span>
+          </div>
+        </div>
+
+        <div class="subh">Vehicle photographs <span class="hi">/ वाहन की तस्वीरें</span> &middot; all sides</div>
+        <div class="gal">
+          <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-front.jpg" alt="Vehicle front"><div class="cap">Front</div></div>
+          <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-rear.jpg" alt="Vehicle rear"><div class="cap">Rear</div></div>
+          <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-left.jpg" alt="Vehicle left side"><div class="cap">Left side</div></div>
+          <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-side.jpg" alt="Vehicle side profile"><div class="cap">Side profile</div></div>
+          <div class="gcard"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/car-front-angle.jpg" alt="Vehicle front angle"><div class="cap">Front angle</div></div>
+        </div>
+
+        <div class="subh">Registration Certificate (RC) <span class="hi">/ पंजीकरण प्रमाणपत्र</span></div>
+        <div class="rcgal">
+          <div class="gcard doc"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/rc-front.jpg" alt="RC front"><div class="cap">Front</div></div>
+          <div class="gcard doc"><span class="tick"><svg><use href="#ic-chk"/></svg></span><img src="img/rc-back.jpg" alt="RC back"><div class="cap">Back</div></div>
+        </div>
+
+        <div class="dnote">Tender overview compiled from the public listing as of 16 December 2026, for reference. Details may change. The award decision rests solely with the buyer.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pfoot">
+    <div class="ctr">
+      <div class="pfcols">
+        <div class="col"><b>NPCCP</b><span>e-Procurement Portal</span></div>
+        <div class="col"><a href="#">About</a><a href="#">Tenders</a><a href="#">Forward Auction</a></div>
+        <div class="col"><a href="#">Help</a><a href="#">Contact</a><a href="#">Login</a></div>
+      </div>
+      <div class="pfnote">NPCCP is an independent e-procurement portal and is not affiliated with, or endorsed by, any government body. Tender details are compiled from public sources; the award decision rests solely with the buyer.</div>
+      <div class="pfcopy">&copy; 2026 NPCCP &middot; +91 90996 29227</div>
+    </div>
+  </footer>
 </body>
 </html>
