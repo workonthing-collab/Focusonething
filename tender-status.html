@@ -28,9 +28,9 @@
     <div class="auth-card">
       <div id="msg"></div>
       <form id="loginForm" onsubmit="return false">
-        <h2 style="font-size:1.3rem;margin-bottom:.3em">Client Login</h2>
-        <p class="muted small" style="margin-top:0">Log in with the Client ID and password shared with you to see the status of your tender(s).</p>
-        <div class="field"><label for="cid">Client ID</label><input id="cid" type="text" autocomplete="username" required></div>
+        <h2 style="font-size:1.3rem;margin-bottom:.3em">Applicant Login</h2>
+        <p class="muted small" style="margin-top:0">Log in with the Applicant ID and password shared with you to see the status of your tender(s).</p>
+        <div class="field"><label for="cid">Applicant ID</label><input id="cid" type="text" autocomplete="username" required></div>
         <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
         <button class="btn btn-primary" style="width:100%" type="submit">View tender status</button>
       </form>
@@ -39,12 +39,12 @@
 
   <!-- STATUS -->
   <main class="container" id="statusView" style="display:none;padding:28px 0 64px">
-    <div class="preview-bar">Preview: this page is showing <strong>sample data</strong>. Share the real client name and tender details and these will be replaced.</div>
+    <div class="preview-bar">Preview: this page is showing <strong>sample data</strong>. Share the real applicant name and tender details and these will be replaced.</div>
 
     <div class="status-head">
       <div>
         <h1 style="margin-bottom:4px">Your tender status</h1>
-        <p class="muted" style="margin:0">Client: <strong id="clientName">Sample Client Pvt Ltd</strong> &nbsp;·&nbsp; Last updated 28 Dec 2026</p>
+        <p class="muted" style="margin:0">Applicant: <strong id="clientName">Example Enterprises Pvt Ltd</strong> &nbsp;·&nbsp; Last updated 28 Dec 2026</p>
       </div>
       <button class="btn btn-outline btn-sm" id="logoutBtn">Log out</button>
     </div>
@@ -114,7 +114,7 @@
           show(true);
           window.scrollTo(0, 0);
         } else {
-          $("msg").innerHTML = '<div class="alert alert-error">Incorrect Client ID or password. Please use the login shared with you.</div>';
+          $("msg").innerHTML = '<div class="alert alert-error">Incorrect Applicant ID or password. Please use the login shared with you.</div>';
         }
         return false;
       });
