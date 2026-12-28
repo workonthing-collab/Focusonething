@@ -4,14 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Tender Status — Srujan Fund Support</title>
+  <title>Tender Status</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261228">
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261228b">
   <style>
     .status-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:4px}
     .tmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 26px;margin-top:16px}
@@ -26,20 +23,9 @@
   <!-- NOTE: This login is a client-side gate only. The ID/password below are visible in the page source,
        so this keeps out a casual visitor but is NOT real security. Do not put sensitive personal or
        financial data on this static page. For real privacy, use the Firebase applicant portal (login.html). -->
-  <header class="site-header">
-    <div class="container nav">
-      <a href="index.html" class="logo"><img src="assets/img/logo.svg" alt="" class="logo-seal" width="46" height="46"><span class="logo-text">Srujan Fund Support<small>Tender Status</small></span></a>
-      <a href="index.html" class="btn btn-ghost btn-sm">← Back to site</a>
-    </div>
-  </header>
-
   <!-- LOGIN -->
   <main class="auth-wrap" id="loginView">
     <div class="auth-card">
-      <div style="text-align:center;margin-bottom:18px">
-        <img src="assets/img/logo.svg" alt="Srujan Fund Support" width="80" height="80" style="display:inline-block">
-        <div class="logo-text" style="font-size:1.05rem;margin-top:6px">Srujan Fund Support</div>
-      </div>
       <div id="msg"></div>
       <form id="loginForm" onsubmit="return false">
         <h2 style="font-size:1.3rem;margin-bottom:.3em">Tender Status — Client Login</h2>
@@ -62,7 +48,7 @@
       </div>
       <button class="btn btn-outline btn-sm" id="logoutBtn">Log out</button>
     </div>
-    <p class="muted small" style="margin:6px 0 24px">Status shown here is maintained by Srujan Fund Support based on our tracking of your tender(s).</p>
+    <p class="muted small" style="margin:6px 0 24px">Status shown here is based on our tracking of your tender(s).</p>
 
     <div id="tenderList">
       <div class="card" style="margin-bottom:16px">
